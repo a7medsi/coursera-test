@@ -29,7 +29,7 @@ Ask once, recommending the first option:
 1. Read the plan image. Find the scale: a dimension line, the scale bar, or a known door width (0.8–0.9 m). State the scale you used.
 2. Write `plan.json` in the format documented at the top of `scripts/floorplan_to_blender.py`: rooms as polygons in metres, doors and windows as points on walls. Walls are derived from the room edges. Keep the room names from the plan.
 3. Build it:
-   - 3D Jutsu: prepend `PLAN = {...}` to the contents of `scripts/floorplan_to_blender.py`, run it with `scene_builder_3d_run_python`, and publish `preview_top.png` through `artifacts.file(...)` (3D Jutsu cannot write to disk paths, so replace the `out_dir` renders with artifact files).
+   - 3D Jutsu: prepend `PLAN = {...}` to the contents of `scripts/floorplan_to_blender.py` (without its `__main__` block), and call `run(PLAN)` **with no `out_dir`** in one `scene_builder_3d_run_python`. That takes about 10 s. Then render in **separate** `scene_builder_3d_query_python` calls, publishing each PNG through `artifacts.file(...)`. Use `BLENDER_WORKBENCH` for the top view and one EEVEE still per call. Building and rendering everything in one operation goes over the 5-minute limit and commits nothing.
    - Local or headless: `blender -b -P scripts/floorplan_to_blender.py -- plan.json out/`. Without a GPU, set `RENDER_ENGINE=CYCLES`.
 4. Look at the preview yourself, compare it to the plan (room count, proportions, door positions) and fix the JSON before showing the user. Return the preview: *"Rebuild this floor plan in Blender and return a preview."*
 
