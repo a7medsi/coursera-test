@@ -29,7 +29,7 @@ In Claude, open **Settings → Connectors** and add **Higgsfield**. This also gi
 ### 2. Add the skill
 
 - **Claude Code**: clone this repo and run `claude` inside it. The skill and the slash commands load automatically. To use them in every project, copy `.claude/skills/floor-plan-walkthrough` to `~/.claude/skills/` and `.claude/commands/*` to `~/.claude/commands/`.
-- **Claude app (claude.ai / desktop / Cowork)**: zip the `floor-plan-walkthrough` folder (`cd .claude/skills && zip -r floor-plan-walkthrough.zip floor-plan-walkthrough`), then upload it under **Settings → Capabilities → Skills**. In the app, type "japandi walkthrough" instead of `/japandi`.
+- **Claude app (claude.ai / desktop / Cowork)**: upload `dist/floor-plan-walkthrough.zip` under **Settings → Capabilities → Skills**. In the app, type "japandi walkthrough" instead of `/japandi`.
 
 ### 3. Optional: use your own Blender instead of the hosted one
 1. Install Blender 4.x or 5.x and [`uv`](https://docs.astral.sh/uv/).
